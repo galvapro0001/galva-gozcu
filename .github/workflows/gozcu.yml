@@ -1,0 +1,39 @@
+# GALVA GÖZCÜ — 15 dakikada bir, herkese açık adresleri dışarıdan denetler.
+# Herkese açık depoda Actions ücretsizdir; gizli bilgi kullanılmaz (yalnız GITHUB_TOKEN).
+# Kaynak: galvaproindustry/izleme (özel). Sunucudaki NÖBET bu iş akışının son çalışmalarını izler.
+name: GALVA GÖZCÜ (7/24 izleme)
+# Kesinti olursa otomatik kayıt (issue) açar, size GitHub bildirimi gider; düzelince kaydı kendisi kapatır.
+# Sunucuya bağlanmaz, hiçbir şeyi değiştirmez, gizli bilgi kullanmaz.
+on:
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  issues: write
+concurrency: gozcu
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: '22' }
+      - name: Tüm sistemleri denetle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node izleme/gozcu.mjs
+      - name: Rapor
+        if: always()
+        run: cat izleme/cikti/rapor.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Kesinti kayıtlarını aç / kapat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          CALISMA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node izleme/kayitlar.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: gozcu-durum, path: izleme/cikti/, retention-days: 14 }

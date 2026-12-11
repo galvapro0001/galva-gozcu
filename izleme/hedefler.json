@@ -1,0 +1,24 @@
+{
+  "_aciklama": "GALVA GÖZCÜ'nün izlediği adresler. 'kritik': true olanlar düşerse kesinti kaydı açılır. 'beklenen' izinli HTTP kodları. 'icerik' sayfada bulunması gereken metin (boşsa aranmaz).",
+  "zaman_asimi_ms": 20000,
+  "yavas_ms": 4000,
+  "ssl_uyari_gun": 21,
+  "hedefler": [
+    { "ad": "GALVA NÖBET kalp atışı", "grup": "GalvaPortal", "url": "https://galvaportal.com/.well-known/galva-nobet.json", "beklenen": [200], "kritik": true, "beklenen_json": { "smtp": true }, "kalp_dakika": 20 },
+    { "ad": "GALVA KONSOL", "grup": "GalvaPortal", "url": "https://konsol.galvaportal.com/", "beklenen": [200], "kritik": true },
+    { "ad": "GALVA HUMAN (İK)", "grup": "GalvaPortal", "url": "https://ik.galvaportal.com/", "beklenen": [200, 301, 302, 303], "kritik": true },
+    { "ad": "GALVA HUMAN API sağlığı", "grup": "GalvaPortal", "url": "https://ik.galvaportal.com/api/health", "beklenen": [200], "kritik": true, "beklenen_json": { "status": "OK" } },
+    { "ad": "GALVA HUMAN canlılık (/api/live)", "grup": "GalvaPortal", "url": "https://ik.galvaportal.com/api/live", "beklenen": [200], "kritik": true, "beklenen_json": { "status": "OK" } },
+    { "ad": "GALVA HUMAN antivirüs geçidi", "grup": "GalvaPortal", "url": "https://ik.galvaportal.com/api/health/antivirus-gateway", "beklenen": [200], "kritik": true, "beklenen_json": { "status": "OK" }, "etkinlestirme": "GOZCU_HUMAN_AV_GATEWAY", "mesgul_sinyali": true },
+    { "ad": "GALVA NEXUS (ERP)", "grup": "GalvaPortal", "url": "https://erp.galvaportal.com/", "beklenen": [200, 301, 302, 303], "kritik": true },
+    { "ad": "GalvaPortal ana sayfa", "grup": "GalvaPortal", "url": "https://galvaportal.com/", "beklenen": [200, 301, 302], "kritik": true },
+    { "ad": "Konfigüratör ana sayfa", "grup": "Turnkey", "url": "https://www.turnkeyhotdipgalvanizingplants.com/", "beklenen": [200], "kritik": true },
+    { "ad": "3B tesis planlayıcı", "grup": "Turnkey", "url": "https://www.turnkeyhotdipgalvanizingplants.com/planner/", "beklenen": [200], "kritik": true },
+    { "ad": "Proses modelleri", "grup": "Turnkey", "url": "https://www.turnkeyhotdipgalvanizingplants.com/planner/models/", "beklenen": [200], "kritik": false },
+    { "ad": "Teklif talebi (RFQ)", "grup": "Turnkey", "url": "https://www.turnkeyhotdipgalvanizingplants.com/quote/", "beklenen": [200], "kritik": true },
+    { "ad": "Turnkey www'siz adres", "grup": "Turnkey", "url": "https://turnkeyhotdipgalvanizingplants.com/planner/", "beklenen": [200, 301, 302], "kritik": false },
+    { "ad": "galvaproendustri.com", "grup": "Kurumsal siteler", "url": "https://galvaproendustri.com/", "beklenen": [200, 301, 302], "kritik": true },
+    { "ad": "galvainovasyon.com", "grup": "Kurumsal siteler", "url": "https://galvainovasyon.com/", "beklenen": [200, 301, 302], "kritik": true },
+    { "ad": "galvapro.com.tr", "grup": "Kurumsal siteler", "url": "https://www.galvapro.com.tr/", "beklenen": [200, 301, 302], "kritik": true }
+  ]
+}
